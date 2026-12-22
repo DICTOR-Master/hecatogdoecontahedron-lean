@@ -1,0 +1,312 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "The DICTO Hecatogdoecontahedron: the Hecatodihedron and the Ogdoecontahedron as one self-dual compound"
+  description: >-
+    DICTO's paper "The DICTO Hecatogdoecontahedron" (paper #34a) pairs the
+    DICTO Hecatodihedron H (102 faces, 80 corners) with its polar in the
+    midsphere of the truncated icosahedron, the DICTO Ogdoecontahedron O
+    (80 faces, 102 corners), as one self-dual compound of 182 faces and 182
+    corners. This entry proves in Lean, for exact solids in Q(sqrt 5): the
+    polar of H in the midsphere is O and the polar of O is H (self-dual); O
+    is (6 - 3 phi) times the golden cycle's Ogdoecontahedron; the midsphere
+    touches the 90 faces of H with three or four corners (each such face
+    plane meets the sphere only at its pole, which lies on the face, and
+    the ball lies on H's side), while the 12 pentagon planes cut the ball;
+    the corners of O on the midsphere are exactly the 90 edge midpoints of
+    the truncated icosahedron TI (whose edges are its shortest corner pairs,
+    and whose edge lines touch the sphere at their midpoints), the other 12
+    corners of O lie beyond the sphere and outside H; no corner of H lies in
+    O and no corner of O in the interior of H; the common core H n O is the
+    rectified truncated icosahedron rTI (its corners exactly the edge
+    midpoints of TI) and the convex hull of H u O is the joined truncated
+    icosahedron jtI (the rhombic enneacontahedron), the polar of rTI; the
+    corner counts on the face planes of H (60, 30, 12), O (20, 60), rTI
+    (12, 20, 60) and jtI (90 with four); and the golden cycle's stations
+    O < rTI < TI < H < jtI. Solids are the solution sets of exact face
+    inequalities in Z[phi] or convex hulls of exact corners, checked by the
+    kernel (decide +kernel); the geometric statements are about points of
+    real space.
+  authors:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52B10", "52B15", "03B35"]
+
+sources:
+  - title: "The DICTO Hecatogdoecontahedron"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23483440"
+    type: "paper"
+    location: "Zenodo, paper #34a, version 2 (20 October 2026; concept DOI 10.5281/zenodo.23430868); Abstract, Section 1 with Table 1, Section 2"
+    relationship: "formalizes"
+    note: >-
+      The polar of H is O at its compound size and the compound is
+      self-dual: polar_h, polar_o, o_scaled. The midsphere touches H's 90
+      rhombi and triangles: midsphere_touch (with face_counts and
+      midsphere_cuts). The 90 corners of O on the sphere are the 90 edge
+      midpoints of the truncated icosahedron: o_mid_real, ti_edges_real,
+      ti_midsphere. No corner of H inside O, none of O inside H: h_not_in_o,
+      o_not_in_int_h, o_corners. Table 1: h_two, face_counts, face_counts_o,
+      core_real, rti_mid_real, rti_two, face_counts_rti, hull_real,
+      jti_two, face_counts_jti, polar_core. Section 2 (rTI and jtI as
+      stations of the golden cycle): o_subset_rti, rti_subset_ti,
+      ti_subset_h, h_subset_jti, with ico_subset_id, id_subset_o',
+      jti_subset_rt', rt_subset_ip3, ip3_scaled (the whole cycle). Face
+      shapes of Table 1: h_faces, h_shapes, o_faces, o_shapes, rti_faces,
+      rti_shapes, jti_faces, jti_shapes; jti_shapes shows that 60 of the
+      hull's 90 faces are kites, not rhombi (Table 1's "90 rhombi" holds
+      combinatorially). The DICTO Hecatodihedron, the DICTO
+      Ogdoecontahedron, their pairing and the name are DICTO's. Not
+      formalised: the volumes (the table gives none), and the search record
+      of Section 3 (sources, not mathematics).
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "The DICTO Truncated-Icosahedral Hecatodihedron"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23360857"
+    type: "paper"
+    location: "Zenodo, paper #28, version 2"
+    relationship: "background"
+    note: "The solid H, its exact corners and face planes; the compound was first described there."
+    author_endorsement: "participated"
+  - title: "Progenitors"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23413184"
+    type: "paper"
+    location: "Zenodo, paper #34"
+    relationship: "background"
+    note: "The parent paper: the golden cycle whose exact stations (frame x 228) are used here, and its core and hull rTI and jtI as stations."
+    author_endorsement: "participated"
+  - title: "Spheres of Dharma"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23310833"
+    type: "paper"
+    location: "Zenodo, paper #23"
+    relationship: "background"
+    note: "The Dharma's truncated icosahedron TI, whose midsphere is the sphere of the compound."
+    author_endorsement: "participated"
+  - title: "Truncated Icosahedron-Pentakis Dodecahedron Compound; Rectified truncated icosahedron; Rhombic enneacontahedron"
+    authors:
+      - "E. W. Weisstein (MathWorld)"
+      - "Wikipedia contributors"
+      - "D. I. McCooey (Visual Polyhedra)"
+      - "G. W. Hart (Virtual Polyhedra)"
+    id: "https://mathworld.wolfram.com/TruncatedIcosahedron-PentakisDodecahedronCompound.html"
+    type: "other"
+    location: "as listed in the paper, Section 3"
+    relationship: "background"
+    note: "Cited only. Compounds of a solid with its polar, the rectified truncated icosahedron and the rhombic enneacontahedron are known; the paper claims the pairing of H and O and the name only."
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalised (Challenge, 39 theorems): h_two, rti_two, jti_two (two
+    descriptions of H, rTI, jtI); polar_h, polar_o, o_scaled (the polar
+    pair, self-dual, O's scale); face_counts (H); midsphere_touch,
+    midsphere_cuts (the midsphere touch); o_corners, h_not_in_o,
+    o_not_in_int_h (corners of each solid relative to the other);
+    ti_edges_real, ti_midsphere, o_mid_real, rti_mid_real (TI's edges and
+    midsphere, O's and rTI's corners at the edge midpoints); core_real,
+    hull_real, polar_core (core, hull, the core's polar); face_counts_o,
+    face_counts_rti, face_counts_jti (corners on the face planes);
+    o_subset_rti, rti_subset_ti, ti_subset_h, h_subset_jti, ico_subset_id,
+    id_subset_o', jti_subset_rt', rt_subset_ip3, ip3_scaled (the golden
+    cycle I < ID < O < rTI < TI < H < jtI < RT < I phi^3); h_faces,
+    h_shapes, o_faces, o_shapes, rti_faces, rti_shapes, jti_faces,
+    jti_shapes (the face shapes: H regular pentagons, rhombi, isosceles
+    triangles; O regular hexagons and kites; rTI regular pentagons,
+    regular hexagons, isosceles triangles; jtI 30 rhombi and 60 kites that
+    are not rhombi, so Table 1's "90 rhombi" is false as a statement of
+    shape and holds only combinatorially). Not formalised: the volumes
+    (Table 1's caption mentions them but the table gives no values), and
+    the descriptive comparison with the classical truncated
+    icosahedron-pentakis dodecahedron compound and the search record
+    (Section 3), which are not mathematical statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the definitions, the statements and the
+        proofs in DICTO's library (the exact station data and certificates
+        from the progenitors study's exact code), the generator of the
+        Challenge from the Lean sources (scripts/mk_challenge.py), and ran
+        the Lake builds and the comparator against Mathlib v4.35.0-rc2 on a
+        Linux compute machine.
+      cost:
+        wall_time: "library stations 10 December 2026; record 009 checks 20 December 2026; midsphere touch, real-form statements, face shapes, the whole cycle and entry packaging 22 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "local Linux machine"
+      prompting_notes: >-
+        DICTO wrote paper #34a with Claude and asked for its exact results in
+        Lean, then for a Palomar entry.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO posed the formalization and directed the work; every definition,
+    statement and proof was written by the agent. The build was checked by a
+    full recompilation and #print axioms (only propext, Classical.choice and
+    Quot.sound, or a subset, for all 39 theorems), and 50 altered statements
+    were each rejected: self-duality and the core's polar in a sphere one
+    unit larger; the touch condition for the pentagon planes and at a sphere
+    one unit larger; the 12 far corners of O on the midsphere; TI's edge
+    length, corner radius and edge-midpoint radius one unit off; 21 hexagon
+    planes on O; 13 pentagon planes on rTI; five corners on each plane of
+    jtI; and each of the 39 compared statements altered (another solid,
+    scale 6 - 2 phi, 61 triangles, the touch at the pentagons, the cut at
+    the rhombi, every corner of O in H, the reversed inclusions, a face
+    list missing a corner, square rhombi, a five-cornered face, kites as
+    rhombi, the face lists out of order, equilateral triangles, 90 rhombi
+    on jtI, the last station phi^2 times the first, and so on) with its
+    Solution proof. No independent human line-by-line audit of the
+    Lean code has been made.
+
+fidelity:
+  divergences: >-
+    (1) The solids are given by exact coordinates in Z[phi], in the golden
+    cycle's frame (the paper's coordinates times 228): the midsphere
+    |x|^2 = 9/4 of the paper is |x|^2 = r2 = 342^2 here. Points of space are
+    Fin 3 -> R with the dot product rdot. (2) H, TI, rTI, jtI and the
+    cycle's Ogdoecontahedron are fixed exact data (corners hP, tiP, rtiP,
+    jtiP, oP; face planes hA/hB, rtiA/rtiB, jtiA/jtiB); that they are the
+    named solids is shown as far as the statements go (h_two, rti_two,
+    jti_two, the counts, the corners of rTI at TI's edge midpoints). O is
+    defined as the hull of the poles qc of H's face planes, and polar_h
+    proves it is the polar. (3) "Touches the faces" is stated as: the face
+    plane meets the sphere in exactly the pole qc i, which lies in H on
+    that plane, and the ball lies on H's side; faces are identified by the
+    number of corners of H on the plane (nOn), not by their shapes. (4) The
+    edges of TI are its shortest corner pairs (ti_edges_real). (5) "No
+    corner of O inside H" is stated as no corner of O in the interior of H
+    (90 lie on faces of H), with o_corners giving which. (6) Face shapes are
+    checked on lists of each face's corners whose order is certified to run
+    round the face (consecutive corners share two face planes); regular
+    means equal sides and equal short diagonals, a kite two pairs of equal
+    adjacent sides. (7) The golden cycle's stations are stated in the
+    cycle's frame with the cycle's own O (not the compound's).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge is generated mechanically from the Lean sources
+    (scripts/mk_challenge.py), so every definition and statement is the
+    sources' own text (the namespaces DictoHeptahedraProof, DictoNesting,
+    Grp7, Grp7.Rec009 and Grp7.Rec009b become Hecatogdoecontahedron; the
+    coordinate lists are re-wrapped onto fewer lines, line breaks only); the
+    Solution is the Challenge word for word with each proof taken from the
+    sources. The exact data and certificates were generated by exact code
+    and are rechecked in full in Lean. The comparator was run locally with
+    Lean's kernel, NanoDa and con-ron.
+
+alignment:
+  namespace: "Hecatogdoecontahedron"
+  statements:
+    - source: "#34a, Abstract and Section 1 (the polar of H in the midsphere is O)"
+      lean: "Hecatogdoecontahedron.polar_h"
+      module: "Challenge"
+      status: "proved"
+      note: "With o_scaled (O is (6 - 3 phi) times the golden cycle's Ogdoecontahedron)."
+    - source: "#34a, Abstract and Table 1 (the compound is self-dual)"
+      lean: "Hecatogdoecontahedron.polar_o"
+      module: "Challenge"
+      status: "proved"
+    - source: "#34a, Section 1 (the midsphere touches H's 90 rhombi and triangles)"
+      lean: "Hecatogdoecontahedron.midsphere_touch"
+      module: "Challenge"
+      status: "proved"
+      note: "With face_counts and midsphere_cuts (the 12 pentagon planes cut the ball)."
+    - source: "#34a, Section 1 (the 90 corners of O on the sphere are the 90 edge midpoints of the truncated icosahedron)"
+      lean: "Hecatogdoecontahedron.o_mid_real"
+      module: "Challenge"
+      status: "proved"
+      note: "With ti_edges_real (TI's edges) and ti_midsphere (the sphere is TI's midsphere)."
+    - source: "#34a, Section 1 (no corner of H inside O)"
+      lean: "Hecatogdoecontahedron.h_not_in_o"
+      module: "Challenge"
+      status: "proved"
+    - source: "#34a, Section 1 (no corner of O inside H)"
+      lean: "Hecatogdoecontahedron.o_not_in_int_h"
+      module: "Challenge"
+      status: "proved"
+      note: "Interior of H; o_corners: 90 corners of O on faces of H, 12 outside H."
+    - source: "#34a, Table 1 (H: 80 corners, 102 faces, 12 + 30 + 60)"
+      lean: "Hecatogdoecontahedron.face_counts"
+      module: "Challenge"
+      status: "proved"
+      note: "With h_two; shapes in h_shapes."
+    - source: "#34a, Table 1 (O: 102 corners, 80 faces, 20 + 60)"
+      lean: "Hecatogdoecontahedron.face_counts_o"
+      module: "Challenge"
+      status: "proved"
+      note: "Shapes in o_shapes."
+    - source: "#34a, Table 1 (the core H n O is the rectified truncated icosahedron, 90 corners on the midsphere, 92 faces)"
+      lean: "Hecatogdoecontahedron.core_real"
+      module: "Challenge"
+      status: "proved"
+      note: "With rti_mid_real, rti_two and face_counts_rti."
+    - source: "#34a, Table 1 (the hull is the joined truncated icosahedron, 90 rhombi, the core's polar)"
+      lean: "Hecatogdoecontahedron.hull_real"
+      module: "Challenge"
+      status: "proved"
+      note: "With jti_two, face_counts_jti and polar_core."
+    - source: "#34a, Section 2 (rTI and jtI are stations of the golden cycle)"
+      lean: "Hecatogdoecontahedron.h_subset_jti"
+      module: "Challenge"
+      status: "proved"
+      note: "With o_subset_rti, rti_subset_ti, ti_subset_h."
+    - source: "#34a, Table 1 (face shapes: H 12 pentagons, 30 rhombi, 60 triangles; O 20 regular hexagons, 60 kites; core 12 regular pentagons, 20 regular hexagons, 60 triangles)"
+      lean: "Hecatogdoecontahedron.o_shapes"
+      module: "Challenge"
+      status: "proved"
+      note: "With h_faces, h_shapes, o_faces, rti_faces, rti_shapes."
+    - source: "#34a, Table 1 (hull: 90 rhombi)"
+      lean: "Hecatogdoecontahedron.jti_shapes"
+      module: "Challenge"
+      status: "proved"
+      note: "Corrected: 30 rhombi and 60 kites that are not rhombi; 90 rhombi only combinatorially (rhombic enneacontahedron)."
+    - source: "#34a, Section 2 (the golden cycle I < ID < O < rTI < TI < H < jtI < RT < I phi^3)"
+      lean: "Hecatogdoecontahedron.rt_subset_ip3"
+      module: "Challenge"
+      status: "proved"
+      note: "With ico_subset_id, id_subset_o', jti_subset_rt', ip3_scaled."
+    - source: "#34a, Table 1 caption (volumes, float)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "The table gives no volume values."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain; the Palomar template. MathWorld,
+  Wikipedia, D. I. McCooey and G. W. Hart for the known solids and compounds
+  the paper cites.
