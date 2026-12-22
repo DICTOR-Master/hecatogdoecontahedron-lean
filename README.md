@@ -73,7 +73,7 @@ pole `r2 a / b` of face plane `i` of `H`, and `O = cornerSolid qc`. The compared
 | §1: no corner of `H` lies inside `O` and no corner of `O` inside `H` | `h_not_in_o`, `o_not_in_int_h`, `o_corners` (90 corners of `O` lie on faces of `H`, 12 outside it) |
 | Table 1: `H` 80 corners, 102 faces (12 pentagons, 30 rhombi, 60 triangles); `O` 102 corners, 80 faces (20 hexagons, 60 kites); the compound 182 and 182 | the data sizes, `h_two`, `face_counts`, `polar_h`, `face_counts_o` |
 | Table 1: core `H ∩ O` the rectified truncated icosahedron, 90 corners on the midsphere, 92 faces (12, 20, 60) | `core_real`, `rti_mid_real`, `rti_two`, `face_counts_rti` |
-| Table 1: hull the joined truncated icosahedron (rhombic enneacontahedron), 92 corners, 90 rhombi, the core's polar | `hull_real`, `jti_two`, `face_counts_jti`, `polar_core` |
+| Table 1: hull the joined truncated icosahedron (rhombic enneacontahedron), 92 corners, 90 rhombi (combinatorially; see jti_shapes: 30 rhombi and 60 kites), the core's polar | `hull_real`, `jti_two`, `face_counts_jti`, `polar_core` |
 | §2: rTI and jtI are stations of the golden cycle `I ⊂ ID ⊂ O ⊂ rTI ⊂ TI ⊂ H ⊂ jtI ⊂ RT ⊂ I·φ³` | `o_subset_rti`, `rti_subset_ti`, `ti_subset_h`, `h_subset_jti`, `ico_subset_id`, `id_subset_o'`, `jti_subset_rt'`, `rt_subset_ip3`, `ip3_scaled` |
 | Table 1: face shapes (H 12 pentagons, 30 rhombi, 60 triangles; O 20 regular hexagons, 60 kites; core 12 regular pentagons, 20 regular hexagons, 60 triangles) | `h_faces`, `h_shapes`, `o_faces`, `o_shapes`, `rti_faces`, `rti_shapes` |
 | Table 1: hull "90 rhombi" | `jti_faces`, `jti_shapes`: **corrected**, 30 rhombi and 60 kites; 90 rhombi holds only for the combinatorial type |

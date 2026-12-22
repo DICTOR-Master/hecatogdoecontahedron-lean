@@ -89,7 +89,13 @@ sources:
     type: "paper"
     location: "Zenodo, paper #28, version 2"
     relationship: "background"
-    note: "The solid H, its exact corners and face planes; the compound was first described there."
+    note: >-
+      The solid H, its exact corners and face planes; the compound was first
+      described there. DICTO's Lean entry for this paper (#28, The DICTO
+      Truncated-Icosahedral Hecatodihedron) shares the library
+      DictoNesting/Grp7 and nine statements (h_two, jti_two, face_counts,
+      midsphere_touch, midsphere_cuts, polar_h, polar_o, core_real,
+      hull_real; volume_h = volume_paper).
     author_endorsement: "participated"
   - title: "Progenitors"
     authors:
@@ -177,8 +183,8 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local Linux machine"
       prompting_notes: >-
-        DICTO wrote paper #34a with Claude and asked for its exact results in
-        Lean, then for a Palomar entry.
+        DICTO wrote paper #34a with Claude and proposed its exact results in
+        Lean, then a Palomar entry.
   spend_usd: "subscription-based"
   notes: >-
     DICTO posed the formalization and directed the work; every definition,
