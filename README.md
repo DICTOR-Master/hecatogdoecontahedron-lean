@@ -83,7 +83,9 @@ rhombi (`jti_shapes`). These limits are stated in `formalization.yaml` (`status`
 
 Each station of the golden cycle is given by exact corners and face planes in ℤ[φ] (scaled to integers), and is proved
 to be both the solid of its planes and the hull of its corners from kernel-checked certificates (`DictoNesting/Hull.lean`,
-`DictoNesting/Cycle/St_*.lean`); the steps of the cycle follow from exact checks that every corner of one station
+`DictoNesting/HullFan.lean`, `DictoNesting/Cycle/St_*.lean`: every corner satisfies every plane, and a face-fan cover,
+each face's corners in cyclic order with the face across each edge, the exact edge multiple, positive fan triangles and a
+pair of opposite corners, puts every point of the planes' solid in the hull); the steps of the cycle follow from exact checks that every corner of one station
 satisfies every face inequality of the next (`DictoNesting/Cycle/Steps.lean`). `Grp7/Rec009.lean` computes the poles
 `qc` of `H`'s face planes in the midsphere, matches them with `(6 − 3φ)` times the cycle's Ogdoecontahedron, proves that
 `O` is the solid of the planes `hP j · x ≤ r2` and the hull of `qc` (by covering its planes with those of a scaled
