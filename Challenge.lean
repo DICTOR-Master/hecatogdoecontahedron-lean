@@ -54,9 +54,12 @@ size. `e1 e`, `e2 e` (`e < 90`) are pairs of corners of `TI` and `tiMid e` their
    `rti_shapes`: `rTI` has regular pentagons, regular hexagons and isosceles triangles; `jti_shapes`: **`jtI` has 30
    rhombi and 60 kites that are not rhombi**, so Table 1's "90 rhombi" for the hull holds only combinatorially (as in the
    rhombic enneacontahedron).
+11. Volumes (Table 1's caption: "volumes float"), exact, in the paper's units (the solids scaled by `1/228`):
+   `volume_h`: **`H` has volume `(189√5 − 365)/4`** ≈ 14.4042; `volume_o`: **`O`, `(1395√5 − 1125)/152`** ≈ 13.1205;
+   `volume_core`: **the core `rTI`, `(73√5 − 60)/8`** ≈ 12.9041; `volume_hull`: **the hull `jtI`, `(1800√5 − 3465)/38`**
+   ≈ 14.7348; `volume_compound`: **the compound `H ∪ O`, `(7190√5 − 13855)/152`** ≈ 14.6206.
 
-Not stated here: the volumes (Table 1's caption mentions them, but the table gives none), and the reports of where the
-compound was searched for (Section 3, sources rather than mathematics).
+Not stated here: the reports of where the compound was searched for (Section 3, sources rather than mathematics).
 
 **Sources.** DICTO, *The DICTO Hecatogdoecontahedron* (paper #34a), Zenodo, version 2, doi:10.5281/zenodo.23483440
 (concept doi:10.5281/zenodo.23430868): Abstract, Section 1 and Table 1, Section 2. The DICTO Hecatodihedron, the DICTO
@@ -885,6 +888,36 @@ theorem rt_subset_ip3 : cornerSolid rtP ⊆ cornerSolid ip3P := by
 -- from Rec009c.lean
 /-- The last station is the first one `φ³ = 1 + 2φ` times larger. -/
 theorem ip3_scaled : (∀ j, ∃ k, ip3P j = zvSmul (1, 2) (icoP k)) ∧ ∀ k, ∃ j, ip3P j = zvSmul (1, 2) (icoP k) := by
+  sorry
+
+-- from Rec009v.lean
+/-- **The volume of `H`** in the paper's units: `(189√5 − 365)/4` ≈ 14.4042. -/
+theorem volume_h : MeasureTheory.volume ((1 / 228 : ℝ) • cornerSolid hP) =
+    ENNReal.ofReal ((189 * Real.sqrt 5 - 365) / 4) := by
+  sorry
+
+-- from Rec009v.lean
+/-- **The volume of `O`** (at the compound's size) in the paper's units: `(1395√5 − 1125)/152` ≈ 13.1205. -/
+theorem volume_o : MeasureTheory.volume ((1 / 228 : ℝ) • cornerSolid qc) =
+    ENNReal.ofReal ((1395 * Real.sqrt 5 - 1125) / 152) := by
+  sorry
+
+-- from Rec009v.lean
+/-- **The volume of the common core `rTI`** in the paper's units: `(73√5 − 60)/8` ≈ 12.9041. -/
+theorem volume_core : MeasureTheory.volume ((1 / 228 : ℝ) • cornerSolid rtiP) =
+    ENNReal.ofReal ((73 * Real.sqrt 5 - 60) / 8) := by
+  sorry
+
+-- from Rec009v.lean
+/-- **The volume of the hull `jtI`** in the paper's units: `(1800√5 − 3465)/38` ≈ 14.7348. -/
+theorem volume_hull : MeasureTheory.volume ((1 / 228 : ℝ) • cornerSolid jtiP) =
+    ENNReal.ofReal ((1800 * Real.sqrt 5 - 3465) / 38) := by
+  sorry
+
+-- from Rec009v.lean
+/-- **The volume of the compound `H ∪ O`** in the paper's units: `(7190√5 − 13855)/152` ≈ 14.6206. -/
+theorem volume_compound : MeasureTheory.volume ((1 / 228 : ℝ) • (cornerSolid hP ∪ cornerSolid qc)) =
+    ENNReal.ofReal ((7190 * Real.sqrt 5 - 13855) / 152) := by
   sorry
 
 end Hecatogdoecontahedron

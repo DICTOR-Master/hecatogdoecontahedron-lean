@@ -40,7 +40,12 @@
     "Hecatogdoecontahedron.id_subset_o'",
     "Hecatogdoecontahedron.jti_subset_rt'",
     "Hecatogdoecontahedron.rt_subset_ip3",
-    "Hecatogdoecontahedron.ip3_scaled"
+    "Hecatogdoecontahedron.ip3_scaled",
+    "Hecatogdoecontahedron.volume_h",
+    "Hecatogdoecontahedron.volume_o",
+    "Hecatogdoecontahedron.volume_core",
+    "Hecatogdoecontahedron.volume_hull",
+    "Hecatogdoecontahedron.volume_compound"
   ],
   "definition_names": [],
   "permitted_axioms": [

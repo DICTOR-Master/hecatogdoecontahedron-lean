@@ -24,8 +24,11 @@ project:
     midpoints of TI) and the convex hull of H u O is the joined truncated
     icosahedron jtI (the rhombic enneacontahedron), the polar of rTI; the
     corner counts on the face planes of H (60, 30, 12), O (20, 60), rTI
-    (12, 20, 60) and jtI (90 with four); and the golden cycle's stations
-    O < rTI < TI < H < jtI. Solids are the solution sets of exact face
+    (12, 20, 60) and jtI (90 with four); the face shapes (regular
+    pentagons and hexagons, rhombi, kites, isosceles triangles; jtI has 30
+    rhombi and 60 kites); the exact volumes of H, O, the core rTI, the hull
+    jtI and the compound H u O, in the paper's units; and the golden cycle
+    I < ID < O < rTI < TI < H < jtI < RT < I phi^3. Solids are the solution sets of exact face
     inequalities in Z[phi] or convex hulls of exact corners, checked by the
     kernel (decide +kernel); the geometric statements are about points of
     real space.
@@ -69,10 +72,12 @@ sources:
       shapes of Table 1: h_faces, h_shapes, o_faces, o_shapes, rti_faces,
       rti_shapes, jti_faces, jti_shapes; jti_shapes shows that 60 of the
       hull's 90 faces are kites, not rhombi (Table 1's "90 rhombi" holds
-      combinatorially). The DICTO Hecatodihedron, the DICTO
+      combinatorially). The volumes, float in Table 1's caption and not
+      listed in the table: exact as volume_h, volume_o, volume_core,
+      volume_hull, volume_compound. The DICTO Hecatodihedron, the DICTO
       Ogdoecontahedron, their pairing and the name are DICTO's. Not
-      formalised: the volumes (the table gives none), and the search record
-      of Section 3 (sources, not mathematics).
+      formalised: the search record of Section 3 (sources, not
+      mathematics).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "The DICTO Truncated-Icosahedral Hecatodihedron"
@@ -125,7 +130,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    Formalised (Challenge, 39 theorems): h_two, rti_two, jti_two (two
+    Formalised (Challenge, 44 theorems): h_two, rti_two, jti_two (two
     descriptions of H, rTI, jtI); polar_h, polar_o, o_scaled (the polar
     pair, self-dual, O's scale); face_counts (H); midsphere_touch,
     midsphere_cuts (the midsphere touch); o_corners, h_not_in_o,
@@ -142,9 +147,13 @@ status:
     triangles; O regular hexagons and kites; rTI regular pentagons,
     regular hexagons, isosceles triangles; jtI 30 rhombi and 60 kites that
     are not rhombi, so Table 1's "90 rhombi" is false as a statement of
-    shape and holds only combinatorially). Not formalised: the volumes
-    (Table 1's caption mentions them but the table gives no values), and
-    the descriptive comparison with the classical truncated
+    shape and holds only combinatorially); volume_h, volume_o, volume_core,
+    volume_hull, volume_compound (the exact volumes in the paper's units:
+    H (189 sqrt 5 - 365)/4, O (1395 sqrt 5 - 1125)/152, the core
+    (73 sqrt 5 - 60)/8, the hull (1800 sqrt 5 - 3465)/38, the compound
+    H u O (7190 sqrt 5 - 13855)/152; Table 1's caption calls the volumes
+    float and the table lists none). Not formalised: the descriptive
+    comparison with the classical truncated
     icosahedron-pentakis dodecahedron compound and the search record
     (Section 3), which are not mathematical statements.
   sorry_count: 0
@@ -164,7 +173,7 @@ automation:
         the Lake builds and the comparator against Mathlib v4.35.0-rc2 on a
         Linux compute machine.
       cost:
-        wall_time: "library stations 10 December 2026; record 009 checks 20 December 2026; midsphere touch, real-form statements, face shapes, the whole cycle and entry packaging 22 December 2026"
+        wall_time: "library stations 10 December 2026; record 009 checks 20 December 2026; midsphere touch, real-form statements, face shapes, the whole cycle, exact volumes and entry packaging 22 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux machine"
       prompting_notes: >-
@@ -175,19 +184,22 @@ automation:
     DICTO posed the formalization and directed the work; every definition,
     statement and proof was written by the agent. The build was checked by a
     full recompilation and #print axioms (only propext, Classical.choice and
-    Quot.sound, or a subset, for all 39 theorems), and 50 altered statements
+    Quot.sound, or a subset, for all 44 theorems), and 58 altered statements
     were each rejected: self-duality and the core's polar in a sphere one
     unit larger; the touch condition for the pentagon planes and at a sphere
     one unit larger; the 12 far corners of O on the midsphere; TI's edge
     length, corner radius and edge-midpoint radius one unit off; 21 hexagon
     planes on O; 13 pentagon planes on rTI; five corners on each plane of
-    jtI; and each of the 39 compared statements altered (another solid,
+    jtI; H's fan-determinant total one unit off; O's scale with the factor
+    (6 - 3 phi)^2 for (6 - 3 phi)^3; a non-convex fan order on a face of
+    jtI; and each of the 44 compared statements altered (another solid,
     scale 6 - 2 phi, 61 triangles, the touch at the pentagons, the cut at
     the rhombi, every corner of O in H, the reversed inclusions, a face
     list missing a corner, square rhombi, a five-cornered face, kites as
     rhombi, the face lists out of order, equilateral triangles, 90 rhombi
-    on jtI, the last station phi^2 times the first, and so on) with its
-    Solution proof. No independent human line-by-line audit of the
+    on jtI, the last station phi^2 times the first, each volume with one
+    number changed, the compound's volume without the core taken off, and
+    so on) with its proof. No independent human line-by-line audit of the
     Lean code has been made.
 
 fidelity:
@@ -212,7 +224,10 @@ fidelity:
     round the face (consecutive corners share two face planes); regular
     means equal sides and equal short diagonals, a kite two pairs of equal
     adjacent sides. (7) The golden cycle's stations are stated in the
-    cycle's frame with the cycle's own O (not the compound's).
+    cycle's frame with the cycle's own O (not the compound's). (8) Volumes
+    are Lebesgue measure (MeasureTheory.volume) on Fin 3 -> R of the solids
+    scaled by 1/228, the paper's units; Table 1 gives no volume values, so
+    the exact values are stated without a float to compare.
 
 review:
   status: "self-assessed"
@@ -301,10 +316,10 @@ alignment:
       status: "proved"
       note: "With ico_subset_id, id_subset_o', jti_subset_rt', ip3_scaled."
     - source: "#34a, Table 1 caption (volumes, float)"
-      lean: "none"
-      module: "none"
-      status: "not formalized"
-      note: "The table gives no volume values."
+      lean: "Hecatogdoecontahedron.volume_compound"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact, in the paper's units: volume_h (189 sqrt 5 - 365)/4, volume_o (1395 sqrt 5 - 1125)/152, volume_core (73 sqrt 5 - 60)/8, volume_hull (1800 sqrt 5 - 3465)/38, volume_compound (7190 sqrt 5 - 13855)/152 (H u O). The table lists no values."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. MathWorld,

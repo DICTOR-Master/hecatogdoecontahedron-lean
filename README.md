@@ -7,8 +7,9 @@ Ogdoecontahedron `O` (80 faces, 102 corners), form a **self-dual compound**; **t
 triangles of `H`**; the 90 corners of `O` on the midsphere are exactly the 90 edge midpoints of the truncated
 icosahedron; no corner of `H` lies in `O` and no corner of `O` in the interior of `H`; the common core `H ∩ O` is the
 rectified truncated icosahedron and the hull of both the joined truncated icosahedron (the rhombic enneacontahedron),
-the core's polar; with the corner and face counts of Table 1 and the golden cycle's stations `O ⊂ rTI ⊂ TI ⊂ H ⊂ jtI`
-of Section 2.
+the core's polar; with the corner and face counts and the face shapes of Table 1, **the exact volumes** of `H`, `O`,
+the core, the hull and the compound (float in the paper), and the golden cycle's stations `O ⊂ rTI ⊂ TI ⊂ H ⊂ jtI` of
+Section 2.
 
 Author and maintainer: DICTO. The Lean code was written with Claude (Anthropic), as declared in formalization.yaml.
 
@@ -56,6 +57,11 @@ pole `r2 a / b` of face plane `i` of `H`, and `O = cornerSolid qc`. The compared
 | `o_shapes` | `O`: regular hexagons (equal sides and short diagonals) and kites (two unequal pairs of equal adjacent sides) |
 | `rti_shapes` | `rTI`: regular pentagons, regular hexagons, isosceles triangles |
 | `jti_shapes` | `jtI`: 30 rhombi and 60 kites that are not rhombi |
+| `volume_h` | the volume of `H` (scaled by `1/228` to the paper's units) is `(189√5 − 365)/4` ≈ 14.4042 |
+| `volume_o` | the volume of `O` is `(1395√5 − 1125)/152` ≈ 13.1205 |
+| `volume_core` | the volume of the core `rTI` is `(73√5 − 60)/8` ≈ 12.9041 |
+| `volume_hull` | the volume of the hull `jtI` is `(1800√5 − 3465)/38` ≈ 14.7348 |
+| `volume_compound` | the volume of the compound `H ∪ O` is `(7190√5 − 13855)/152` ≈ 14.6206 |
 
 ## Correspondence with the paper
 
@@ -71,9 +77,9 @@ pole `r2 a / b` of face plane `i` of `H`, and `O = cornerSolid qc`. The compared
 | §2: rTI and jtI are stations of the golden cycle `I ⊂ ID ⊂ O ⊂ rTI ⊂ TI ⊂ H ⊂ jtI ⊂ RT ⊂ I·φ³` | `o_subset_rti`, `rti_subset_ti`, `ti_subset_h`, `h_subset_jti`, `ico_subset_id`, `id_subset_o'`, `jti_subset_rt'`, `rt_subset_ip3`, `ip3_scaled` |
 | Table 1: face shapes (H 12 pentagons, 30 rhombi, 60 triangles; O 20 regular hexagons, 60 kites; core 12 regular pentagons, 20 regular hexagons, 60 triangles) | `h_faces`, `h_shapes`, `o_faces`, `o_shapes`, `rti_faces`, `rti_shapes` |
 | Table 1: hull "90 rhombi" | `jti_faces`, `jti_shapes`: **corrected**, 30 rhombi and 60 kites; 90 rhombi holds only for the combinatorial type |
+| Table 1 caption: "volumes float" (no values listed) | `volume_h`, `volume_o`, `volume_core`, `volume_hull`, `volume_compound`: exact |
 
-Not formalised, with the reason: the volumes (Table 1's caption mentions them, but the table gives no values, so there is
-no statement); the comparison with the classical truncated icosahedron–pentakis dodecahedron compound (§2) and the search
+Not formalised, with the reason: the comparison with the classical truncated icosahedron–pentakis dodecahedron compound (§2) and the search
 record (§3), which are descriptive. "No corner of `O` inside `H`" is proved in the form the data allow: 90 corners of `O`
 lie on faces of `H` (so not in its interior) and 12 outside it. The edges of `TI` are given as its shortest corner pairs
 (`ti_edges_real`). **Correction found:** Table 1 calls the hull's 90 faces rhombi; exactly, 60 of them are kites that are not
@@ -101,16 +107,26 @@ and `hB i² = r2 |hA i|²` for the 90 faces with three or four corners; the core
 `rTI` with the 90 face planes of `jtI`. `Grp7/Faces.lean` defines face lists, edges, sides and diagonals in general;
 `Grp7/Rec009c.lean` checks the face lists and shapes of `H`, `O`, `rTI`, `jtI` and the rest of the golden cycle exactly.
 
+The volumes reuse the face-fan cover certificates of the hull theorems. A convex solid containing the centre is the union
+of the fan tetrahedra `0, vⱼ,₀, vⱼ,ₖ, vⱼ,ₖ₊₁` of its faces, which meet only in planes, so its volume is the sum of
+`det(vⱼ,₀, vⱼ,ₖ, vⱼ,ₖ₊₁) / 6` (`DictoNesting/VolFan.lean`, `volume_polyP`; the tetrahedron `0, p, q, r` has volume
+`|det| / 6`, `DictoNesting/VolTet.lean`, from the corner simplex of `DictoNesting/VolCorner.lean`, which Mathlib's volume
+of the sum-norm ball gives by three halvings). `DictoNesting/VolCover.lean` adds to a cover certificate the two checks
+the volume needs (each face's fan is convex; distinct faces have distinct planes) and evaluates the sum as one element of
+ℤ[φ]. `Grp7/Rec009v.lean` runs these checks for `H`, the cycle's `O`, `rTI` and `jtI`, scales `O` by `(6 − 3φ)³`
+(`o_scaled`), takes the compound as `H` plus `O` less the core (`core_real`) and divides by `228³`.
+
 ## Checks
 
 * Full build (`lake build`) on a Linux machine; only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
-  for all 39 compared theorems (`#print axioms`).
+  for all 44 compared theorems (`#print axioms`).
 * No `sorry`, `admit`, `native_decide` or `axiom` outside `Challenge.lean`.
-* Controls: 50 altered statements, each rejected: 11 exact checks with one number changed (self-duality and the core's
+* Controls: 58 altered statements, each rejected: 14 exact checks with one number changed (self-duality and the core's
   polar in a sphere one unit larger; the touch condition for the pentagons and at a sphere one unit larger; the 12 far
   corners on the midsphere; the edge length, corner radius and midpoint radius of `TI` one unit off; 21 hexagon planes,
-  13 pentagon planes, five corners per plane of `jtI`) and the 39 compared statements each altered (wrong solid, scale,
-  count, shape, order or direction) with their Solution proof.
+  13 pentagon planes, five corners per plane of `jtI`; `H`'s fan total one unit off; `O`'s scale squared, not cubed; a
+  non-convex fan order on `jtI`) and the 44 compared statements each altered (wrong solid, scale, count, shape, order,
+  direction or volume) with their proof.
 * `scripts/verify-comparator.sh`: the local comparator accepts `Solution.lean` against `Challenge.lean` with Lean's
   kernel, NanoDa and con-ron (`CON_RON_JOBS` limits con-ron's jobs on small machines).
 * `Challenge.lean` and `Solution.lean` are generated by `scripts/mk_challenge.py`; `scripts/check-lean-sources.py`

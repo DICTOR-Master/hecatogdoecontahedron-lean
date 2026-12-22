@@ -74,7 +74,7 @@ def statement(fname, name):
 ZPHI, BASIC, SPHERE = "DictoHeptahedra/ZPhi.lean", "DictoNesting/Basic.lean", "Grp7/Sphere.lean"
 ST = {s: f"DictoNesting/Cycle/St_{s}.lean" for s in ["h", "ti", "rti", "jti", "o", "ico", "id", "rt", "ip3"]}
 STEPS, R009, R009B = "DictoNesting/Cycle/Steps.lean", "Grp7/Rec009.lean", "Grp7/Rec009b.lean"
-FACES, R009C = "Grp7/Faces.lean", "Grp7/Rec009c.lean"
+FACES, R009C, R009V = "Grp7/Faces.lean", "Grp7/Rec009c.lean", "Grp7/Rec009v.lean"
 
 # (theorem, source file, library name)
 THMS = [
@@ -108,6 +108,8 @@ THMS = [
 THMS += [(n, R009C, "Grp7.Rec009c." + n) for n in ["h_faces", "h_shapes", "o_faces", "o_shapes", "rti_faces",
                                                     "rti_shapes", "jti_faces", "jti_shapes", "ico_subset_id",
                                                     "id_subset_o'", "jti_subset_rt'", "rt_subset_ip3", "ip3_scaled"]]
+THMS += [(n, R009V, "Grp7.Rec009v." + n) for n in ["volume_h", "volume_o", "volume_core", "volume_hull",
+                                                    "volume_compound"]]
 
 HEADER = '''/-!
 # The DICTO Hecatogdoecontahedron: the Hecatodihedron and the Ogdoecontahedron as one self-dual compound
@@ -159,9 +161,12 @@ size. `e1 e`, `e2 e` (`e < 90`) are pairs of corners of `TI` and `tiMid e` their
    `rti_shapes`: `rTI` has regular pentagons, regular hexagons and isosceles triangles; `jti_shapes`: **`jtI` has 30
    rhombi and 60 kites that are not rhombi**, so Table 1's "90 rhombi" for the hull holds only combinatorially (as in the
    rhombic enneacontahedron).
+11. Volumes (Table 1's caption: "volumes float"), exact, in the paper's units (the solids scaled by `1/228`):
+   `volume_h`: **`H` has volume `(189√5 − 365)/4`** ≈ 14.4042; `volume_o`: **`O`, `(1395√5 − 1125)/152`** ≈ 13.1205;
+   `volume_core`: **the core `rTI`, `(73√5 − 60)/8`** ≈ 12.9041; `volume_hull`: **the hull `jtI`, `(1800√5 − 3465)/38`**
+   ≈ 14.7348; `volume_compound`: **the compound `H ∪ O`, `(7190√5 − 13855)/152`** ≈ 14.6206.
 
-Not stated here: the volumes (Table 1's caption mentions them, but the table gives none), and the reports of where the
-compound was searched for (Section 3, sources rather than mathematics).
+Not stated here: the reports of where the compound was searched for (Section 3, sources rather than mathematics).
 
 **Sources.** DICTO, *The DICTO Hecatogdoecontahedron* (paper #34a), Zenodo, version 2, doi:10.5281/zenodo.23483440
 (concept doi:10.5281/zenodo.23430868): Abstract, Section 1 and Table 1, Section 2. The DICTO Hecatodihedron, the DICTO
@@ -175,7 +180,8 @@ names its file. The Lean code was written with Claude (Anthropic).
 def build(solution):
     out = ["module", "", "public import Mathlib"]
     if solution:
-        out += ["public import DictoNesting.Cycle.Steps", "public import Grp7.Rec009b", "public import Grp7.Rec009c"]
+        out += ["public import DictoNesting.Cycle.Steps", "public import Grp7.Rec009b", "public import Grp7.Rec009c",
+                "public import Grp7.Rec009v"]
     out += ["", "@[expose] public section", "", HEADER, "", "namespace Hecatogdoecontahedron", "",
             "open Set", "open scoped Pointwise", "", "variable {m n : ℕ}", ""]
     out += ["-- from ZPhi.lean", ""]
