@@ -1,5 +1,7 @@
 # The DICTO Hecatogdoecontahedron: the Hecatodihedron and the Ogdoecontahedron as one self-dual compound (Lean 4 + Mathlib)
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000189.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000189)
+
 A Lean 4 / Mathlib formalisation of the exact results of **DICTO's paper *The DICTO Hecatogdoecontahedron*** (paper
 #34a, Zenodo, version 2, DICTO DOI: 10.5281/zenodo.23483440; concept DOI 10.5281/zenodo.23430868): the DICTO
 Hecatodihedron `H` (102 faces, 80 corners) and its polar in the midsphere of the truncated icosahedron, the DICTO
